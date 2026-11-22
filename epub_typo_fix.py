@@ -205,13 +205,18 @@ class Rules:
         Gutenberg soude les 122 incises du volume. Le tiret de dialogue, lui,
         est traité en amont par R3 et se reconnaît à ce qu'il ouvre le nœud —
         d'où la garde de gauche, qui exige un caractère visible avant.
+
+        Le tiret qui ferme l'incise devant « , », « . », « ) », « ] » ou « … »
+        garde son espace avant lui, et aucune après : « aujourd'hui —, il est
+        certain », comme l'imprime La Maison-Dieu en 1966 (issue #2).
         """
         def repl(m):
-            if m.group(0) == ' — ':
+            voulu = ' —' if m.group(1) else ' — '
+            if m.group(0) == voulu:
                 return m.group(0)          # déjà conforme : ne pas compter
             self.counts['R3_incises'] += 1
-            return ' — '
-        return re.sub(r'(?<=[^\s—])' + SP_CLASS + r'*—' + SP_CLASS + r'*(?=[^\s—])', repl, t)
+            return voulu
+        return re.sub(r'(?<=[^\s—])' + SP_CLASS + r'*—' + SP_CLASS + r'*(?=([,.)\]…])|[^\s—])', repl, t)
 
     def apply_text(self, t):
         t = self.fix_a_grave_decisions(t)

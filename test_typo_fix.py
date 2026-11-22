@@ -141,13 +141,6 @@ bad_tags = doc('<p><b>texte</b></p>')
 orig_tags = doc('<p><i>texte</i></p>')
 check('validateur détecte balise', f.validate(orig_tags, bad_tags, False) is not None, True)
 
-print()
-if FAILED:
-    print(f'{len(FAILED)} ÉCHEC(S) :')
-    for x in FAILED:
-        print(x)
-    sys.exit(1)
-print('Tous les tests passent.')
 
 # ---- T1 : R4 devant « : » en fin de nœud texte -------------------------------
 check('R4 deux-points en fin de nœud', run('<p>Il disait:</p>'),
@@ -210,3 +203,19 @@ check('R3c ne touche pas le tiret de dialogue', run('<p>—Va-t’en donc</p>'),
       doc('<p>— Va-t’en donc</p>'))
 check('R3c idempotence', run(run('<p>sa main,—une longue main</p>').split('<body>')[1].split('</body>')[0]),
       doc('<p>sa main, — une longue main</p>'))
+check('R3c tiret fermant devant une virgule', run('<p>aujourd’hui —, il est certain</p>'),
+      doc('<p>aujourd’hui —, il est certain</p>'))
+check('R3c tiret fermant soudé devant une virgule', run('<p>aujourd’hui—, il est certain</p>'),
+      doc('<p>aujourd’hui —, il est certain</p>'))
+check('R3c tiret fermant devant un point', run('<p>et le reste —.</p>'),
+      doc('<p>et le reste —.</p>'))
+check('R3c tiret fermant devant une parenthèse', run('<p>(une incise — courte —) suit</p>'),
+      doc('<p>(une incise — courte —) suit</p>'))
+
+print()
+if FAILED:
+    print(f'{len(FAILED)} ÉCHEC(S) :')
+    for x in FAILED:
+        print(x)
+    sys.exit(1)
+print('Tous les tests passent.')
